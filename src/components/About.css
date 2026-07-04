@@ -1,0 +1,192 @@
+/* =============================================================
+   🔒 SECTION LAYOUT & FLEXIBLE GRID
+============================================================= */
+.about-section {
+  padding: 100px 60px;
+  background: #0B1020; 
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 80vh;
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+.about-container {
+  width: 100%;
+  max-width: 1100px;
+  display: grid;
+  grid-template-columns: 1.2fr 1fr;
+  gap: 50px;
+  align-items: center;
+}
+
+/* =============================================================
+   📝 LEFT SIDE: PROFESSIONAL NARRATIVE
+============================================================= */
+.about-content {
+  text-align: left;
+}
+
+/* 🌊 Updated title style to a deep-to-vibrant Oceanic Blue gradient */
+.about-title {
+  font-size: 2.8rem;
+  font-weight: 700;
+  margin-bottom: 25px;
+  background: linear-gradient(135deg, #0077b6 0%, #00b4d8 50%, #00e5ff 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  position: relative;
+  display: inline-block;
+}
+
+/* Eye-catching first introductory paragraph */
+.about-lead {
+  font-size: 1.25rem;
+  color: #f1f5f9;
+  line-height: 1.6;
+  margin-bottom: 20px;
+  font-weight: 500;
+}
+
+/* Standard supporting descriptive paragraphs */
+.about-text {
+  font-size: 1.05rem;
+  color: #94a3b8;
+  line-height: 1.7;
+  margin-bottom: 15px;
+}
+
+/* =============================================================
+   🛡️ RIGHT SIDE: MODERN GLASS-TECH CARD
+============================================================= */
+.about-focus-card {
+  background: rgba(22, 27, 44, 0.7);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  padding: 40px;
+  border-radius: 24px;
+  border: 1px solid rgba(56, 189, 248, 0.12);
+  box-shadow: 0 20px 40px rgba(0, 0, 0, 0.25);
+  transition: transform 0.4s cubic-bezier(0.2, 0.8, 0.2, 1), border-color 0.4s ease;
+}
+
+.about-focus-card:hover {
+  transform: translateY(-6px);
+  border-color: rgba(56, 189, 248, 0.3);
+}
+
+.focus-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 25px;
+}
+
+.focus-header h3 {
+  font-size: 1.3rem;
+  color: #ffffff;
+  font-weight: 600;
+  margin: 0;
+}
+
+/* Pulsing accent status indicator */
+.pulse-dot {
+  width: 8px;
+  height: 8px;
+  background-color: #00e5ff;
+  border-radius: 50%;
+  box-shadow: 0 0 0 0 rgba(0, 229, 255, 0.7);
+  animation: pulse 2s infinite;
+}
+
+@keyframes pulse {
+  0% { transform: scale(0.95); box-shadow: 0 0 0 0 rgba(0, 229, 255, 0.7); }
+  70% { transform: scale(1); box-shadow: 0 0 0 8px rgba(0, 229, 255, 0); }
+  100% { transform: scale(0.95); box-shadow: 0 0 0 0 rgba(0, 229, 255, 0); }
+}
+
+/* =============================================================
+   🎛️ TECH GRID & BADGES
+============================================================= */
+.tech-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 12px;
+  margin-bottom: 30px;
+}
+
+.tech-tag {
+  background: #1e2333;
+  padding: 12px 16px;
+  border-radius: 10px;
+  color: #cbd5e1;
+  font-size: 0.95rem;
+  font-weight: 600;
+  border: 1px solid rgba(255, 255, 255, 0.02);
+  transition: background 0.3s ease, color 0.3s ease;
+}
+
+.tech-tag:hover {
+  background: rgba(56, 189, 248, 0.1);
+  color: #00e5ff;
+}
+
+/* =============================================================
+   📊 PERFORMANCE SUB-METRICS
+============================================================= */
+.about-metrics {
+  display: flex;
+  justify-content: space-between;
+  border-top: 1px solid rgba(255, 255, 255, 0.06);
+  padding-top: 25px;
+  gap: 15px;
+}
+
+.metric-item {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+}
+
+.metric-number {
+  font-size: 1.5rem;
+  font-weight: 700;
+  color: #38bdf8;
+  letter-spacing: -0.5px;
+}
+
+.metric-label {
+  font-size: 0.85rem;
+  color: #64748b;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  margin-top: 2px;
+}
+
+/* =============================================================
+   📱 MOBILE & TABLET MEDIA QUERIES
+============================================================= */
+@media (max-width: 968px) {
+  .about-container {
+    grid-template-columns: 1fr;
+    gap: 40px;
+  }
+  
+  .about-section {
+    padding: 80px 30px;
+  }
+}
+
+@media (max-width: 480px) {
+  .about-section {
+    padding: 60px 20px;
+  }
+  
+  .about-title {
+    font-size: 2.2rem;
+  }
+  
+  .tech-grid {
+    grid-template-columns: 1fr;
+  }
+}

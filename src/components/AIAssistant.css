@@ -1,0 +1,667 @@
+/* ===============================
+   AI SECTION
+================================ */
+
+.ai-section {
+  padding: 90px 60px;
+  background: #0b1020;
+}
+
+.ai-section h2 {
+  text-align: center;
+  font-size: 2.8rem;
+  margin-bottom: 50px;
+
+  background: linear-gradient(
+    90deg,
+    #00e5ff,
+    #8b5cf6
+  );
+
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+/* ===============================
+   CHAT CARD
+================================ */
+
+.chat-card {
+  max-width: 950px;
+  margin: auto;
+
+  position: relative;
+  overflow: hidden;
+
+  border-radius: 22px;
+
+  transition: 0.4s;
+
+  z-index: 1;
+}
+
+.chat-card::before {
+  content: "";
+
+  position: absolute;
+  inset: -2px;
+
+  border-radius: 24px;
+
+  background: linear-gradient(
+    90deg,
+    #00e5ff,
+    #8b5cf6,
+    #00e5ff
+  );
+
+  background-size: 300%;
+
+  animation: borderMove 5s linear infinite;
+
+  filter: blur(7px);
+
+  opacity: .85;
+
+  z-index: -2;
+}
+
+.chat-card::after {
+  content: "";
+
+  position: absolute;
+
+  inset: 1px;
+
+  border-radius: 21px;
+
+  background: rgba(18,25,40,.95);
+
+  backdrop-filter: blur(18px);
+
+  z-index: -1;
+}
+
+/* ===============================
+   HEADER
+================================ */
+
+.chat-header {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+
+  padding: 22px 28px;
+
+  border-bottom: 1px solid rgba(255,255,255,.08);
+}
+
+.chat-header span {
+  color: white;
+  font-size: 17px;
+  font-weight: 600;
+}
+
+/* ===============================
+   ONLINE DOT
+================================ */
+
+.status-dot {
+  width: 12px;
+  height: 12px;
+
+  background: #00ff66;
+
+  border-radius: 50%;
+
+  position: relative;
+}
+
+.status-dot::before {
+
+  content: "";
+
+  position: absolute;
+
+  inset: -5px;
+
+  border-radius: 50%;
+
+  border: 2px solid #00ff66;
+
+  animation: pulse 2s infinite;
+
+}
+
+/* ===============================
+   CHAT BODY
+================================ */
+
+.chat-body {
+
+  padding: 30px;
+
+  min-height: 360px;
+
+  max-height: 420px;
+
+  overflow-y: auto;
+
+}
+
+/* ===============================
+   BOT MESSAGE
+================================ */
+
+.bot-message {
+
+  width: fit-content;
+
+  max-width: 85%;
+
+  background: #172033;
+
+  color: #dbe5f1;
+
+  padding: 18px 22px;
+
+  border-radius: 18px;
+
+  line-height: 1.8;
+
+  border: 1px solid rgba(255,255,255,.05);
+
+}
+
+/* ===============================
+   THINKING
+================================ */
+
+.thinking-box {
+
+  display: flex;
+
+  align-items: center;
+
+  gap: 15px;
+
+  margin-top: 25px;
+
+  width: fit-content;
+
+  padding: 15px 20px;
+
+  border-radius: 15px;
+
+  background: #172033;
+
+}
+
+.thinking-text {
+
+  color: #00e5ff;
+
+  font-weight: 600;
+
+}
+
+.thinking-loader {
+
+  display: flex;
+
+  gap: 6px;
+
+}
+
+.thinking-loader span {
+
+  width: 8px;
+
+  height: 8px;
+
+  border-radius: 50%;
+
+  background: #00e5ff;
+
+  animation: wave 1.3s infinite;
+
+}
+
+.thinking-loader span:nth-child(2){
+
+animation-delay:.2s;
+
+}
+
+.thinking-loader span:nth-child(3){
+
+animation-delay:.4s;
+
+}
+
+/* ===============================
+   ANSWER CARD
+================================ */
+
+.answer-card{
+
+margin-top:25px;
+
+padding:25px;
+
+border-radius:18px;
+
+background:rgba(255,255,255,.03);
+
+border:1px solid rgba(0,229,255,.15);
+
+animation:fadeUp .4s ease;
+
+}
+
+.answer-card h3{
+
+color:#00e5ff;
+
+font-size:24px;
+
+margin-bottom:15px;
+
+}
+
+.answer-card p{
+
+color:#d8e3ef;
+
+line-height:1.8;
+
+margin-bottom:18px;
+
+}
+
+.answer-card ul{
+
+padding-left:22px;
+
+}
+
+.answer-card li{
+
+color:#c6d1df;
+
+margin-bottom:12px;
+
+line-height:1.7;
+
+}
+/* ===============================
+   CONTROLS
+================================ */
+
+.chat-controls {
+
+  padding: 25px;
+
+  border-top: 1px solid rgba(255,255,255,.08);
+
+}
+
+.chat-controls select {
+
+  width: 100%;
+
+  padding: 16px 18px;
+
+  border-radius: 14px;
+
+  border: 1px solid rgba(255,255,255,.08);
+
+  outline: none;
+
+  background: #172033;
+
+  color: white;
+
+  font-size: 16px;
+
+  cursor: pointer;
+
+  transition: .35s;
+
+}
+
+.chat-controls select:hover {
+
+  border-color: #00E5FF;
+
+}
+
+.chat-controls select:focus {
+
+  border-color: #00E5FF;
+
+  box-shadow: 0 0 15px rgba(0,229,255,.25);
+
+}
+
+.chat-controls option {
+
+  background: #172033;
+
+  color: white;
+
+}
+
+/* ===============================
+   HOVER EFFECTS
+================================ */
+
+.answer-card:hover {
+
+  transform: translateY(-5px);
+
+  border-color: #00E5FF;
+
+  box-shadow:
+      0 15px 35px rgba(0,229,255,.15);
+
+}
+
+.bot-message:hover {
+
+  border-color: rgba(0,229,255,.20);
+
+}
+
+.chat-card:hover {
+
+  transform: translateY(-6px);
+
+}
+
+/* ===============================
+   CUSTOM SCROLLBAR
+================================ */
+
+.chat-body::-webkit-scrollbar {
+
+  width: 8px;
+
+}
+
+.chat-body::-webkit-scrollbar-track {
+
+  background: #172033;
+
+  border-radius: 10px;
+
+}
+
+.chat-body::-webkit-scrollbar-thumb {
+
+  background: linear-gradient(
+      #00E5FF,
+      #8B5CF6
+  );
+
+  border-radius: 10px;
+
+}
+
+.chat-body::-webkit-scrollbar-thumb:hover {
+
+  background: linear-gradient(
+      #8B5CF6,
+      #00E5FF
+  );
+
+}
+
+/* ===============================
+   ANIMATIONS
+================================ */
+
+@keyframes pulse {
+
+  0% {
+
+    transform: scale(.5);
+
+    opacity: 1;
+
+  }
+
+  100% {
+
+    transform: scale(1.8);
+
+    opacity: 0;
+
+  }
+
+}
+
+@keyframes wave {
+
+  0%,100% {
+
+    transform: translateY(0);
+
+    opacity: .4;
+
+  }
+
+  50% {
+
+    transform: translateY(-7px);
+
+    opacity: 1;
+
+    background: #8B5CF6;
+
+  }
+
+}
+
+@keyframes fadeUp {
+
+  from {
+
+    opacity: 0;
+
+    transform: translateY(20px);
+
+  }
+
+  to {
+
+    opacity: 1;
+
+    transform: translateY(0);
+
+  }
+
+}
+
+@keyframes borderMove {
+
+  0% {
+
+    background-position: 0% 50%;
+
+  }
+
+  50% {
+
+    background-position: 100% 50%;
+
+  }
+
+  100% {
+
+    background-position: 0% 50%;
+
+  }
+
+}
+
+/* ===============================
+   RESPONSIVE
+================================ */
+
+@media (max-width: 992px) {
+
+  .ai-section {
+
+    padding: 80px 25px;
+
+  }
+
+  .chat-card {
+
+    max-width: 100%;
+
+  }
+
+}
+
+@media (max-width: 768px) {
+
+  .ai-section {
+
+    padding: 70px 20px;
+
+  }
+
+  .ai-section h2 {
+
+    font-size: 2.2rem;
+
+  }
+
+  .chat-header {
+
+    padding: 18px;
+
+  }
+
+  .chat-body {
+
+    padding: 20px;
+
+    min-height: 320px;
+
+    max-height: 420px;
+
+  }
+
+  .bot-message {
+
+    max-width: 100%;
+
+    font-size: 15px;
+
+  }
+
+  .answer-card {
+
+    padding: 18px;
+
+  }
+
+  .answer-card h3 {
+
+    font-size: 21px;
+
+  }
+
+  .answer-card p {
+
+    font-size: 15px;
+
+  }
+
+  .answer-card li {
+
+    font-size: 15px;
+
+  }
+
+  .chat-controls {
+
+    padding: 18px;
+
+  }
+
+  .chat-controls select {
+
+    font-size: 15px;
+
+    padding: 14px;
+
+  }
+
+}
+
+@media (max-width: 480px) {
+
+  .ai-section {
+
+    padding: 60px 15px;
+
+  }
+
+  .ai-section h2 {
+
+    font-size: 1.9rem;
+
+  }
+
+  .chat-header span {
+
+    font-size: 15px;
+
+  }
+
+  .bot-message {
+
+    padding: 15px;
+
+    line-height: 1.6;
+
+  }
+
+  .answer-card {
+
+    padding: 15px;
+
+  }
+
+  .answer-card h3 {
+
+    font-size: 19px;
+
+  }
+
+  .answer-card li {
+
+    line-height: 1.5;
+
+  }
+
+}
+
+/* ===============================
+   SMOOTH TRANSITIONS
+================================ */
+
+.chat-card,
+.answer-card,
+.bot-message,
+.chat-controls select,
+.status-dot,
+.thinking-loader span {
+
+  transition: all .35s ease;
+
+}

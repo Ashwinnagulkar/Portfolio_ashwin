@@ -1,0 +1,703 @@
+/* ===========================================
+   PROJECT SECTION
+=========================================== */
+
+.projects {
+  padding: 90px 60px;
+  background: #0b1020;
+}
+
+.projects h2 {
+  text-align: center;
+  font-size: 2.8rem;
+  margin-bottom: 60px;
+  font-weight: 700;
+
+  background: linear-gradient(
+    90deg,
+    #00e5ff,
+    #8b5cf6
+  );
+
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+/* ===========================================
+   GRID
+=========================================== */
+
+.projects-grid {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 35px;
+}
+
+/* ===========================================
+   CARD
+=========================================== */
+
+.project-card {
+
+  width: 420px;
+
+  border-radius: 22px;
+
+  overflow: hidden;
+
+  position: relative;
+
+  transition: .35s ease;
+
+  z-index: 1;
+
+}
+
+/* Neon Border */
+
+.project-card::before{
+
+  content:"";
+
+  position:absolute;
+
+  inset:-2px;
+
+  border-radius:24px;
+
+  background:linear-gradient(
+  90deg,
+  #00E5FF,
+  #8B5CF6,
+  #00E5FF);
+
+  background-size:300%;
+
+  animation:borderMove 5s linear infinite;
+
+  filter:blur(8px);
+
+  opacity:.75;
+
+  z-index:-2;
+
+}
+
+/* Glass Background */
+
+.project-card::after{
+
+  content:"";
+
+  position:absolute;
+
+  inset:1px;
+
+  border-radius:20px;
+
+  background:rgba(17,25,40,.92);
+
+  backdrop-filter:blur(12px);
+
+  z-index:-1;
+
+}
+
+/* Hover */
+
+.project-card:hover{
+
+  transform:translateY(-10px);
+
+}
+
+.project-card:hover::before{
+
+  opacity:1;
+
+  filter:blur(10px);
+
+}
+
+/* ===========================================
+   IMAGE AREA
+=========================================== */
+
+.project-image{
+
+  position:relative;
+
+  width:100%;
+
+  height:250px;
+
+  overflow:hidden;
+
+  background:#131b31;
+
+}
+
+.project-image img{
+
+  width:100%;
+
+  height:100%;
+
+  object-fit:cover;
+
+  transition:.5s;
+
+}
+
+.project-card:hover .project-image img{
+
+  transform:scale(1.05);
+
+}
+
+/* ===========================================
+   SLIDER BUTTONS
+=========================================== */
+
+.slider-btn{
+
+  position:absolute;
+
+  top:50%;
+
+  transform:translateY(-50%);
+
+  width:42px;
+
+  height:42px;
+
+  border:none;
+
+  border-radius:50%;
+
+  cursor:pointer;
+
+  background:rgba(0,0,0,.55);
+
+  color:white;
+
+  font-size:22px;
+
+  font-weight:bold;
+
+  transition:.3s;
+
+  z-index:5;
+
+}
+
+.slider-btn:hover{
+
+  background:#00E5FF;
+
+  color:#000;
+
+}
+
+.slider-btn.left{
+
+  left:12px;
+
+}
+
+.slider-btn.right{
+
+  right:12px;
+
+}
+
+/* ===========================================
+   IMAGE COUNTER
+=========================================== */
+
+.image-counter{
+
+  position:absolute;
+
+  top:15px;
+
+  right:15px;
+
+  padding:5px 12px;
+
+  border-radius:20px;
+
+  background:rgba(0,0,0,.6);
+
+  color:#fff;
+
+  font-size:13px;
+
+  font-weight:600;
+
+}
+
+/* ===========================================
+   DOTS
+=========================================== */
+
+.slider-dots{
+
+  position:absolute;
+
+  bottom:15px;
+
+  width:100%;
+
+  display:flex;
+
+  justify-content:center;
+
+  align-items:center;
+
+  gap:8px;
+
+}
+
+.dot{
+
+  width:11px;
+
+  height:11px;
+
+  border-radius:50%;
+
+  background:#777;
+
+  cursor:pointer;
+
+  transition:.3s;
+
+}
+
+.dot:hover{
+
+  transform:scale(1.25);
+
+}
+
+.dot.active{
+
+  background:#00E5FF;
+
+  width:28px;
+
+  border-radius:20px;
+
+}
+
+/* ===========================================
+   CONTENT
+=========================================== */
+
+.project-content{
+
+  padding:25px;
+
+}
+
+.project-content h3{
+
+  color:white;
+
+  font-size:1.6rem;
+
+  margin-bottom:20px;
+
+  line-height:1.4;
+
+}
+
+/* ===========================================
+   BORDER ANIMATION
+=========================================== */
+
+@keyframes borderMove{
+
+0%{
+
+background-position:0% 50%;
+
+}
+
+50%{
+
+background-position:100% 50%;
+
+}
+
+100%{
+
+background-position:0% 50%;
+
+}
+
+}
+/* ===========================================
+   PROJECT DESCRIPTION
+=========================================== */
+
+.project-description{
+
+    max-height:280px;
+
+    overflow-y:auto;
+
+    padding-right:10px;
+
+    margin-bottom:25px;
+
+}
+
+/* Custom Scrollbar */
+
+.project-description::-webkit-scrollbar{
+
+    width:8px;
+
+}
+
+.project-description::-webkit-scrollbar-track{
+
+    background:#18233d;
+
+    border-radius:20px;
+
+}
+
+.project-description::-webkit-scrollbar-thumb{
+
+    background:linear-gradient(
+        #00E5FF,
+        #8B5CF6
+    );
+
+    border-radius:20px;
+
+}
+
+.project-description::-webkit-scrollbar-thumb:hover{
+
+    background:#00E5FF;
+
+}
+
+/* ===========================================
+   HEADINGS
+=========================================== */
+
+.project-description h4{
+
+    color:#00E5FF;
+
+    margin-top:18px;
+
+    margin-bottom:12px;
+
+    font-size:1rem;
+
+    font-weight:700;
+
+}
+
+.project-description h4:first-child{
+
+    margin-top:0;
+
+}
+
+/* ===========================================
+   LIST
+=========================================== */
+
+.project-description ul{
+
+    padding-left:22px;
+
+    margin-bottom:18px;
+
+}
+
+.project-description li{
+
+    color:#cfd8e3;
+
+    line-height:1.7;
+
+    margin-bottom:10px;
+
+    font-size:.96rem;
+
+}
+
+.project-description p{
+
+    color:#dfe7f5;
+
+    line-height:1.8;
+
+    font-size:.95rem;
+
+}
+
+/* ===========================================
+   TOOL TAGS
+=========================================== */
+
+.project-description p{
+
+    display:flex;
+
+    flex-wrap:wrap;
+
+    gap:8px;
+
+}
+
+/* ===========================================
+   BUTTON AREA
+=========================================== */
+
+.project-buttons{
+
+    display:flex;
+
+    justify-content:flex-end;
+
+    margin-top:15px;
+
+}
+
+/* ===========================================
+   GITHUB BUTTON
+=========================================== */
+
+.github-project-btn{
+
+    background:linear-gradient(
+        90deg,
+        #00E5FF,
+        #8B5CF6
+    );
+
+    color:white;
+
+    border:none;
+
+    outline:none;
+
+    padding:12px 28px;
+
+    border-radius:10px;
+
+    cursor:pointer;
+
+    font-size:15px;
+
+    font-weight:700;
+
+    transition:.35s;
+
+    box-shadow:0 8px 25px rgba(0,229,255,.25);
+
+}
+
+.github-project-btn:hover{
+
+    transform:translateY(-3px);
+
+    box-shadow:0 12px 35px rgba(0,229,255,.45);
+
+}
+
+/* ===========================================
+   IMAGE HOVER
+=========================================== */
+
+.project-image::after{
+
+    content:"";
+
+    position:absolute;
+
+    inset:0;
+
+    background:linear-gradient(
+        rgba(0,0,0,0),
+        rgba(0,0,0,.28)
+    );
+
+    pointer-events:none;
+
+}
+
+/* ===========================================
+   CARD SHADOW
+=========================================== */
+
+.project-card{
+
+    box-shadow:
+
+    0 15px 35px rgba(0,0,0,.35);
+
+}
+
+/* ===========================================
+   SMOOTH TRANSITIONS
+=========================================== */
+
+.project-card,
+.project-image img,
+.slider-btn,
+.github-project-btn,
+.dot{
+
+    transition:all .35s ease;
+
+}
+
+/* ===========================================
+   RESPONSIVE
+=========================================== */
+
+@media(max-width:1200px){
+
+.projects-grid{
+
+gap:25px;
+
+}
+
+.project-card{
+
+width:390px;
+
+}
+
+}
+
+@media(max-width:900px){
+
+.projects{
+
+padding:70px 25px;
+
+}
+
+.projects-grid{
+
+flex-direction:column;
+
+align-items:center;
+
+}
+
+.project-card{
+
+width:100%;
+max-width:520px;
+
+}
+
+}
+
+@media(max-width:600px){
+
+.projects h2{
+
+font-size:2rem;
+
+}
+
+.project-image{
+
+height:210px;
+
+}
+
+.project-content{
+
+padding:18px;
+
+}
+
+.project-content h3{
+
+font-size:1.3rem;
+
+}
+
+.project-description{
+
+max-height:250px;
+
+}
+
+.slider-btn{
+
+width:36px;
+
+height:36px;
+
+font-size:18px;
+
+}
+
+.github-project-btn{
+
+width:100%;
+
+}
+
+.project-buttons{
+
+justify-content:center;
+
+}
+
+.image-counter{
+
+font-size:12px;
+
+padding:4px 10px;
+
+}
+
+}
+
+/* ===========================================
+   SMALL ANIMATION
+=========================================== */
+
+.project-card{
+
+animation:fadeUp .7s ease;
+
+}
+
+@keyframes fadeUp{
+
+from{
+
+opacity:0;
+
+transform:translateY(40px);
+
+}
+
+to{
+
+opacity:1;
+
+transform:translateY(0);
+
+}
+
+}

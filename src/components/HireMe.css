@@ -1,0 +1,231 @@
+/* =============================================================
+   🔒 OUTER SECTIONS & MAIN CARD (INTEGRATED WITH GRADIENT H2)
+============================================================= */
+.hireme-section {
+  padding: 80px 60px;
+  display: flex;
+  justify-content: center;
+  background: #0B1020;
+}
+
+.hireme-card {
+  width: 100%;
+  max-width: 800px;
+  padding: 40px;
+  border-radius: 20px;
+  text-align: center;
+  background: #161b2c; 
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  position: relative;
+  overflow: visible;
+  transition: background 0.8s ease-in-out;
+}
+
+/* ✨ Upgraded "Let's Work Together" style with modern color gradient & transitions */
+.hireme-card h2 {
+  font-size: 2.5rem;
+  font-weight: 700;
+  margin-bottom: 20px;
+  position: relative;
+  z-index: 2;
+  background: linear-gradient(135deg, #ffffff 30%, #cbd5e1 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  text-shadow: 0 4px 20px rgba(0, 0, 0, 0.15);
+  transition: background 0.6s ease;
+}
+
+.hireme-card p {
+  margin-bottom: 30px;
+  color: #94a3b8;
+  font-size: 1.05rem;
+  line-height: 1.6;
+  position: relative;
+  z-index: 2;
+}
+
+.contact-info {
+  display: flex;
+  flex-direction: column;
+  gap: 15px;
+  position: relative;
+  z-index: 2;
+}
+
+/* =============================================================
+   🛠️ BASE ITEM STYLES FOR CARD 1 & CARD 2
+============================================================= */
+.contact-item {
+  padding: 15px;
+  border-radius: 12px;
+  background: #1e2333; 
+  border: 1px solid rgba(255, 255, 255, 0.03);
+  color: #cbd5e1;
+  font-weight: 600;
+  position: relative;
+  overflow: hidden;
+  z-index: 1;
+  cursor: pointer;
+  transition: color 0.25s ease, border-color 0.25s ease;
+}
+
+/* Forces inner text span tags to explicitly stack over background masks */
+.contact-item span {
+  position: relative;
+  z-index: 5 !important;
+}
+
+.contact-item:hover {
+  color: #ffffff;
+}
+
+/* =============================================================
+   📧 CARD 1 (EMAIL): THE INSIDE INWARD FILL EFFECT (.icon-fill)
+============================================================= */
+.contact-info .contact-item:nth-child(1)::before {
+  content: '';
+  position: absolute;
+  top: 0; left: 0; width: 100%; height: 100%;
+  border-radius: 12px;
+  z-index: 1;
+  transition: box-shadow 0.4s ease-in-out;
+  box-shadow: inset 0 0 0 1px #16A085; /* Thin green border line */
+}
+
+.contact-info .contact-item:nth-child(1):hover::before {
+  box-shadow: inset 0 0 0 60px #16A085; /* Inward fill animation frame */
+}
+
+/* =============================================================
+   📱 CARD 2 (PHONE): THE SLIDING SIDE ENTER EFFECT (.icon-enter)
+============================================================= */
+.contact-info .contact-item:nth-child(2)::after {
+  content: '';
+  position: absolute;
+  top: 0; left: 0; width: 100%; height: 100%;
+  border-radius: 12px;
+  z-index: 3;
+  box-shadow: inset 0 0 0 1px #EB9532; /* Orange outline wrapper */
+  pointer-events: none;
+}
+
+.contact-info .contact-item:nth-child(2)::before {
+  content: '';
+  position: absolute;
+  top: 0; left: 0; width: 100%; height: 100%;
+  background: #EB9532;
+  z-index: 1; 
+  margin-left: -100%; /* Positioned off-canvas left */
+  transition: margin-left 0.3s cubic-bezier(0.25, 1, 0.5, 1);
+}
+
+.contact-info .contact-item:nth-child(2):hover::before {
+  margin-left: 0; /* Slides directly under text layer smoothly */
+}
+
+/* =============================================================
+   💼 CARD 3 (LINKEDIN): FIXED CONTEMPORARY 3D CUBE FLIP EFFECT
+============================================================= */
+.contact-item.cube-item {
+  padding: 0; /* Clears padding to guarantee perfect uniform container size matching */
+  background: transparent;
+  border: none;
+  overflow: visible;
+  perspective: 1000px; /* Activates 3D spatial field dynamics */
+}
+
+.cube-link {
+  display: block;
+  width: 100%;
+  height: 54px; /* Matches exact uniform vertical height framework of upper items */
+  position: relative;
+  text-decoration: none;
+  color: inherit;
+  transform-style: preserve-3d;
+  transition: transform 0.6s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+.contact-item.cube-item:hover .cube-link {
+  transform: rotateX(90deg); /* Triggers rotation axis */
+}
+
+.cube-face {
+  position: absolute;
+  top: 0; left: 0; width: 100%; height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 12px;
+  font-weight: 600;
+  backface-visibility: hidden; /* Fixes text mirroring artifact leaks */
+}
+
+.cube-face.front {
+  background: #1e2333;
+  color: #cbd5e1;
+  border: 1px solid #38bdf8; /* Blue border color configured at rest */
+  transform: translateZ(27px); /* Shifts layer forward by half total height calculation */
+}
+
+.cube-face.back {
+  background: #C82647;
+  color: white;
+  border: 1px solid #C82647;
+  transform: rotateX(-90deg) translateZ(27px); /* Places face downward under perspective base */
+}
+
+/* =============================================================
+   ⚡ CARD SVG DRAWING TRACK LINES (COMPLETELY UNTOUCHED)
+============================================================= */
+.card-border-svg {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  fill: none;
+  pointer-events: none;
+  z-index: 1;
+}
+
+.card-rect {
+  width: 100%;
+  height: 100%;
+  stroke: #38bdf8; 
+  stroke-width: 2px;
+  rx: 20px; 
+  stroke-dasharray: 240 2200; 
+  stroke-dashoffset: 240;
+  transition: stroke-dashoffset 0.8s cubic-bezier(0.25, 0.8, 0.25, 1), stroke 0.4s ease;
+}
+
+.hireme-card:hover {
+  background: #1a2035;
+}
+
+/* Activates color shift across track paths and title header simultaneously */
+.hireme-card:hover .card-rect {
+  stroke: #00e5ff;
+  stroke-dashoffset: -1200;
+}
+
+.hireme-card:hover h2 {
+  background: linear-gradient(135deg, #00e5ff 0%, #38bdf8 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+/* =============================================================
+   📱 MOBILE MEDIA QUERIES (COMPLETELY UNTOUCHED)
+============================================================= */
+@media (max-width: 768px) {
+  .hireme-section {
+    padding: 60px 20px;
+  }
+  .hireme-card {
+    padding: 30px 20px;
+  }
+  .hireme-card h2 {
+    font-size: 2rem;
+  }
+}
